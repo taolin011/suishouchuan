@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#f8f8f6" />
+    <title>随手传 · 局域网共享</title>
+    <link rel="icon" href="/brand.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <nav>
+        <div class="brand"><img src="/brand.svg" alt="" />随手传</div>
+        <div id="tools" hidden>
+          <button id="identity">
+            <i data-i="laptop"></i><span id="who"></span><i data-i="chevron-down"></i>
+          </button>
+          <span class="divider"></span>
+          <button id="settings"><i data-i="settings"></i><span>房间设置</span></button>
+        </div>
+      </nav>
+    </header>
+    <main id="room" hidden>
+      <section id="banner">
+        <div class="title">
+          <h1>共享房间</h1>
+          <button id="presence"><b></b><span>连接中</span></button>
+        </div>
+        <p id="hint">其他设备连接同一 Wi-Fi，打开下方地址并输入密码即可加入</p>
+        <div class="credentials">
+          <button id="address" title="复制房间地址">
+            <i data-i="link"></i><span></span><i data-i="copy"></i>
+          </button>
+          <button id="pin" title="复制房间密码">
+            <i data-i="key-round"></i>密码 <strong></strong><i data-i="copy"></i>
+          </button>
+          <button id="qr" aria-label="扫码加入" title="扫码加入"><i data-i="qr-code"></i></button>
+        </div>
+        <img class="illustration" src="/art.svg" alt="" />
+      </section>
+      <section id="composer">
+        <textarea
+          id="draft"
+          rows="2"
+          aria-label="共享文字"
+          placeholder="输入文字，或直接粘贴、拖入图片、视频和文件…"
+        ></textarea>
+        <div class="row">
+          <button id="attach"><i data-i="paperclip"></i>选择文件</button>
+          <input type="file" multiple id="picker" hidden />
+          <span class="shortcut"><kbd id="ctrl">⌘</kbd><kbd>V</kbd> 粘贴</span>
+          <button class="primary" id="send" title="发送文字"><i data-i="send"></i>发送</button>
+        </div>
+        <div id="queue"></div>
+      </section>
+      <section id="history">
+        <div class="toolbar">
+          <h2>共享记录 <small id="count">0</small></h2>
+          <label class="search"
+            ><i data-i="search"></i
+            ><input type="search" id="search" placeholder="搜索内容" aria-label="搜索内容"
+          /></label>
+          <label class="filter"
+            ><span>全部类型</span><i data-i="chevron-down"></i>
+            <select id="filter" aria-label="筛选类型">
+              <option value="">全部类型</option>
+              <option value="text">文字</option>
+              <option value="image">图片</option>
+              <option value="video">视频</option>
+              <option value="audio">音频</option>
+              <option value="file">文件</option>
+            </select></label
+          >
+        </div>
+        <div id="records"></div>
+        <button id="more" hidden>加载更多</button>
+        <div id="empty">
+          <svg
+            width="84"
+            height="67"
+            viewBox="0 0 96 76"
+            fill="none"
+            stroke="#292929"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2.4"
+            aria-hidden="true"
+          >
+            <ellipse cx="48" cy="68" rx="34" ry="4" fill="#e8e8e5" stroke="none" />
+            <path d="M13 44l13-20h44l13 20v17q0 5-5 5H18q-5 0-5-5Z" fill="#ffe391" />
+            <g transform="rotate(-9 48 33)">
+              <rect x="30" y="10" width="35" height="43" rx="4" fill="white" />
+              <path d="M38 21h19M38 28h12" />
+            </g>
+            <path d="M13 44q0-4 4-4h17l5 9h18l5-9h17q4 0 4 4v17q0 5-5 5H18q-5 0-5-5Z" fill="#ffda4c" />
+            <path d="M12 24l-6-2M18 15l-4-6M74 15l4-7M82 24l7-3" />
+          </svg>
+          <h3>还没有共享内容</h3>
+          <p>发送后，房间里的设备会实时同步</p>
+        </div>
+      </section>
+    </main>
+    <form id="join" class="card" hidden>
+      <img src="/art.svg" alt="" />
+      <h1>加入共享房间</h1>
+      <p>输入房主页面上显示的房间密码</p>
+      <label>设备名称<input id="nickname" maxlength="24" required autocomplete="off" /></label>
+      <label
+        >房间密码<input
+          id="password"
+          type="password"
+          required
+          inputmode="numeric"
+          autocomplete="off"
+          maxlength="12"
+          placeholder="请输入数字密码"
+      /></label>
+      <p role="alert" id="loginError"></p>
+      <button class="primary">加入房间<i data-i="arrow-right"></i></button>
+    </form>
+    <section id="offline" class="card" hidden>
+      <h2>房间已关闭</h2>
+      <p>请在主机上重新启动随手传，再刷新页面。</p>
+      <button id="reload" class="primary">刷新页面</button>
+    </section>
+    <dialog>
+      <div id="modal"></div>
+      <button class="icon close" aria-label="关闭"><i data-i="x"></i></button>
+    </dialog>
+    <div id="toast" role="status" hidden></div>
+    <div id="drop" hidden><i data-i="upload"></i>松开即可发送</div>
+  </body>
+</html>

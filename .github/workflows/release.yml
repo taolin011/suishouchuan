@@ -1,0 +1,23 @@
+name: Build portable downloads
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --test test.mjs
+      - run: ./build.sh
+      - name: Publish downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$GITHUB_REF_TYPE" = tag
+          gh release create "$GITHUB_REF_NAME" dist/*.zip --verify-tag --title "随手传 $GITHUB_REF_NAME" --notes "下载对应系统的压缩包，解压后双击 Start.command（Mac）或 Start.cmd（Windows）。其他设备在同一 Wi-Fi 下打开房间地址即可，无需下载。仅用于可信局域网。"
