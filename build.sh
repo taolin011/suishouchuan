@@ -31,7 +31,7 @@ build(){
     cp Start.command "$out/"
   fi
   cp "$tmp/$prefix/LICENSE" "$out/runtime/"
-  cp -R vendor public README.md server.mjs package.json "$out/"
+  cp -R vendor public docs README.md server.mjs package.json "$out/"
   filename="$PWD/dist/Suishouchuan-$platform.zip"
   (cd "$tmp/$platform" && zip -q -r "$tmp/$platform.zip" Suishouchuan -x '*.DS_Store')
   mv "$tmp/$platform.zip" "$filename"
